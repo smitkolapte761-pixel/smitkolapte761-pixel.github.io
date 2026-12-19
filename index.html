@@ -52,7 +52,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
     body {
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
@@ -61,8 +61,19 @@
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
-      transition: background 0.4s ease, color 0.4s ease;
     }
+    html[data-theme="light"] .tag,
+    html[data-theme="light"] .cred-id,
+    html[data-theme="light"] .kbd { background: rgba(15, 15, 20, 0.055); color: #1f2937; border-color: rgba(15, 15, 20, 0.14); }
+    html[data-theme="light"] .p-card:hover,
+    html[data-theme="light"] .more-row:hover,
+    html[data-theme="light"] .cred-row:hover,
+    html[data-theme="light"] .kpi-cell:hover { background: rgba(15, 15, 20, 0.03); }
+    html[data-theme="light"] .p-media { background: #eceae3; }
+    .wireless-split { display: grid; grid-template-columns: 1.05fr 1fr; align-items: stretch; }
+    .wireless-split .p-media { aspect-ratio: auto; min-width: 0; min-height: 270px; height: 100%; border-bottom: none; border-right: 1px solid var(--line); }
+    .wireless-split .p-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .wireless-split .p-body { min-width: 0; justify-content: center; }
     ::selection { background: rgba(125, 211, 252, 0.28); color: var(--text); }
     a { color: inherit; text-decoration: none; }
 
@@ -572,7 +583,11 @@
       .cred-date, .cred-ver { display: none; }
       .more-row { grid-template-columns: 44px 1fr auto; }
       .more-row .dsc { display: none; }
+    }
+    @media (max-width: 760px) {
       .live-clock { display: none; }
+      .wireless-split { grid-template-columns: 1fr; }
+      .wireless-split .p-media { min-height: 220px; border-right: none; border-bottom: 1px solid var(--line); }
     }
     @media (max-width: 680px) {
       .nav-links {
@@ -760,12 +775,12 @@
 
         <!-- Row 3: Wireless (full clean row on 3-col AND 2-col = zero orphan slots!) -->
         <article class="p-card span-2 wide-tablet" style="grid-column: 1 / -1;" data-cat="ml" data-id="wireless" data-cursor="VIEW">
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:stretch;">
-            <div class="p-media" style="aspect-ratio:16/9;border-bottom:none;border-right:1px solid var(--line);">
+          <div class="wireless-split">
+            <div class="p-media">
               <img src="assets/wireless_snr.png" alt="Wireless SNR accuracy curve" loading="lazy" />
               <span class="p-index">06 · SIGNAL ML</span>
             </div>
-            <div class="p-body" style="justify-content:center;">
+            <div class="p-body">
               <div class="p-meta">11 MODULATIONS × 10 SNR LEVELS · 86 IQ FEATURES · 97.73% HIGH SNR</div>
               <h3>Wireless Signal Modulation Detection (AMC)</h3>
               <p>Full-SNR classical ML benchmark across BPSK, QPSK, 8PSK, 16QAM, 64QAM, GFSK, AM-SSB, AM-DSB, WBFM, CPFSK &amp; OOK — isolating the sharp accuracy cliff between -4 dB and +4 dB with reproducible Colab &amp; Streamlit pipelines.</p>
@@ -1344,7 +1359,7 @@
         });
       });
     }
-    function openCmd() { cmdOverlay.classList.add("open"); cmdSearch.value = ""; renderCmd(); setTimeout(() => cmdSearch.focus(), 40); }
+    function openCmd() { cRing.textContent = ""; cRing.classList.remove("label-active"); cmdOverlay.classList.add("open"); cmdSearch.value = ""; renderCmd(); setTimeout(() => cmdSearch.focus(), 40); }
     function closeCmd() { cmdOverlay.classList.remove("open"); }
     document.getElementById("cmdOpen").addEventListener("click", openCmd);
     cmdOverlay.addEventListener("click", e => { if (e.target === cmdOverlay) closeCmd(); });
