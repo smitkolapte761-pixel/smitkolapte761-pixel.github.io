@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smit Ravi Kolapte — AI/ML & Software Engineering Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #162033;
+      --border: #24324a;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 42%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { font-weight: 700; letter-spacing: 0.3px; color: #fff; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+    .hero { padding: 72px 0 56px; }
+    .pill {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 0.82rem; font-weight: 600; margin-bottom: 16px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+    h1 { font-size: clamp(2.1rem, 4.6vw, 3.25rem); line-height: 1.15; margin-bottom: 14px; }
+    .subtitle { max-width: 720px; color: var(--muted); font-size: 1.05rem; margin-bottom: 24px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .btn {
+      padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 0.92rem;
+      border: 1px solid var(--border); background: var(--card); color: #fff;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px; margin-top: 24px;
+    }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px;
+    }
+    .stat strong { display: block; font-size: 1.4rem; color: #fff; }
+    .stat span { font-size: 0.83rem; color: var(--muted); }
+    section { padding: 48px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.65rem; margin-bottom: 8px; }
+    .section-lead { color: var(--muted); margin-bottom: 26px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px; display: flex; flex-direction: column;
+    }
+    .card h3 { font-size: 1.12rem; margin-bottom: 6px; color: #fff; }
+    .meta { font-size: 0.82rem; color: var(--green); margin-bottom: 10px; font-weight: 600; }
+    .meta-amber { font-size: 0.82rem; color: var(--amber); margin-bottom: 10px; font-weight: 600; }
+    .card p { font-size: 0.91rem; color: var(--muted); margin-bottom: 12px; flex: 1; }
+    .card ul { margin: 0 0 12px 18px; font-size: 0.89rem; color: var(--muted); }
+    .card li { margin-bottom: 5px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .tag {
+      font-size: 0.75rem; padding: 3px 8px; border-radius: 6px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: #cbd5e1;
+    }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .cert-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .cert-table th, .cert-table td {
+      text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border);
+    }
+    .cert-table th { color: var(--muted); font-weight: 600; background: var(--surface); }
+    .cert-id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.81rem; color: var(--accent); }
+    .note {
+      background: var(--surface); border-left: 3px solid var(--accent);
+      padding: 16px 18px; border-radius: 8px; font-size: 0.92rem; color: var(--muted);
+    }
+    footer { padding: 36px 0 48px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; }
+    @media (max-width: 640px) {
+      .nav-links { gap: 10px; font-size: 0.8rem; }
+      .hero { padding: 48px 0 36px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">Smit Kolapte</div>
+        <div class="nav-links">
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#certifications">Certifications</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <div class="pill">Open to AI/ML, GenAI & Software Engineering Internships · Mumbai & Remote</div>
+      <h1>Hi, I'm Smit Ravi Kolapte.</h1>
+      <p class="subtitle">
+        Third-year B.E. CSE (AI & ML) student at Thakur Shyamnarayan Engineering College (TSEC), University of Mumbai (2024–2028, CGPA 7.32).
+        AI & Digital Innovation Intern at OfEd Campus Program (<strong>170 verified hours</strong>). I build multi-agent AI platforms, AIOps self-healing systems, Deep RL / ensemble ML pipelines, and API-backed web apps.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/smitkolapte761-pixel" target="_blank" rel="noopener">View GitHub</a>
+        <a class="btn" href="https://ofed.app/u/smitkolapte761" target="_blank" rel="noopener">OfEd Student Passport</a>
+        <a class="btn" href="mailto:smitkolapte761@gmail.com">Email Me</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>170 hrs</strong><span>OfEd Verified Internship Hours</span></div>
+        <div class="stat"><strong>8+</strong><span>Public AI, ML & DevOps Repos</span></div>
+        <div class="stat"><strong>15+</strong><span>Verified Certs & Credentials</span></div>
+        <div class="stat"><strong>7.32 / 10</strong><span>B.E. CSE (AI & ML) CGPA</span></div>
+      </div>
+    </div>
+
+    <section id="experience">
+      <h2>Experience & Education</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>AI & Digital Innovation Intern — OfEd Campus Program (GiglyAI)</h3>
+          <div class="meta">16 Nov 2026 – 7 Feb 2027 · Online (Unpaid, Educational) · 170 Verified Hours</div>
+          <ul>
+            <li>Founding batch (Cohort Maharashtra) — eligible for <strong>4 UGC credits</strong> (UG maximum) and <strong>20 AICTE activity points</strong> as of 19 Dec 2026.</li>
+            <li>Completed faculty-stamped Brief 1 (30h), Brief 2 (30h), Project Proposal (10h), Build Checkpoints (50h), and Final Project (50h); mentored by Samadhan Patil.</li>
+            <li>Earned Foundation Certificate (36h, 8 Dec 2026), <strong>AI Skills Certificate (10/10, UNESCO-aligned, 13 Dec 2026)</strong>, and Practitioner Certificate (60h, 15 Dec 2026).</li>
+          </ul>
+          <a href="https://ofed.app/u/smitkolapte761" target="_blank" rel="noopener">Verify Student Passport →</a>
+        </div>
+        <div class="card">
+          <h3>Thakur Shyamnarayan Engineering College (TSEC)</h3>
+          <div class="meta-amber">B.E. CSE (AI & ML) · University of Mumbai · 2024 – 2028 (Expected)</div>
+          <p><strong>CGPA:</strong> 7.32 / 10 (5th Semester Completed)</p>
+          <p><strong>Coursework:</strong> Statistical Machine Learning & Data Science, Data Structures & Algorithms, Deep Learning, DBMS, Operating Systems, Computer Networks, Agile & DevOps.</p>
+          <p style="font-size:0.84rem;">HSC (Class XII), Sathaye College — 2024 · SSC (Class X), Children's Academy (ICSE) — 2022 (81.50%)</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Featured Projects</h2>
+      <p class="section-lead">Verified public repositories on GitHub. All metrics reflect repository-documented experiments and saved model evaluations.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>SwarmNet-Evo</h3>
+          <div class="meta">96.0% PDR vs 82.3% OLSR · 99.97% NSL-KDD LSTM · 48/48 Tests</div>
+          <p>Seven-layer SDN mesh framework integrating ACO/PSO/GA routing, Dueling + Double DQN (1,500 episodes), ensemble LSTM with MC-Dropout calibration (0.008 ECE), fuzzy logic fusion, Bayesian A/B testing, and Git-like protocol rollback.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">Deep RL</span><span class="tag">LSTM</span><span class="tag">Docker</span></div>
+          <a href="https://github.com/smitkolapte761-pixel/-swarmnet-evo" target="_blank" rel="noopener">GitHub Repository →</a>
+        </article>
+
+        <article class="card">
+          <h3>Meta Agent System</h3>
+          <div class="meta">6 Subsystems · 17+ Agents · Gemini 2.5 Flash</div>
+          <p>Multi-agent AI framework featuring an orchestrator, priority task queue, shared memory, autonomous self-healing brain, PBKDF2 secrets vault, OWASP 20+ vulnerability scanner, CSP/HSTS hardening, CLI, Telegram bot, and web dashboard.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Agentic AI</span><span class="tag">Gemini 2.5 Flash</span><span class="tag">OWASP</span><span class="tag">Telegram</span></div>
+          <a href="https://github.com/smitkolapte761-pixel/meta-agent" target="_blank" rel="noopener">GitHub Repository →</a>
+        </article>
+
+        <article class="card">
+          <h3>SentinelAI — Self-Healing AIOps</h3>
+          <div class="meta">PyTorch CNN-LSTM (99.90% synth test) · Z-Score · Remediation</div>
+          <p>AI-powered IT operations platform combining Z-score anomaly detection, a 68,645-param PyTorch CNN-LSTM failure predictor (vs 48.77% AdaBoost baseline on synthetic 5-class telemetry), automated remediation paths, dashboard, and tests.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">CNN-LSTM</span><span class="tag">AIOps</span><span class="tag">DevOps</span></div>
+          <a href="https://github.com/smitkolapte761-pixel/sentinel-ai" target="_blank" rel="noopener">GitHub Repository →</a>
+        </article>
+
+        <article class="card">
+          <h3>PauseGraph</h3>
+          <div class="meta">FastAPI · React/TS · faster-whisper · 17/17 Tests · 0.8647 Macro-F1</div>
+          <p>OfEd Capstone Final Project diagnosing spoken technical explanations: browser MediaRecorder, local <code>faster-whisper</code> timestamps, speaker-normalized DSP hesitation detection, interactive SVG Causal DAG, clickable 3.2s Voice Mirror replay, and A/B study runner (30-clip synthetic benchmark: 93.55% acc, +43.22 pp over keyword baseline).</p>
+          <div class="tags"><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">SQLite</span><span class="tag">Whisper</span></div>
+          <a href="https://github.com/smitkolapte761-pixel/pausegraph" target="_blank" rel="noopener">GitHub Repository →</a>
+        </article>
+
+        <article class="card">
+          <h3>Network Intrusion Detection (NIDS)</h3>
+          <div class="meta">97.55% Acc (LR) · 97.03% Cross-Dataset · p = 0.028</div>
+          <p>Classical ML intrusion detection adding 17 spectral, distributional, temporal, and autocorrelation features to NSL-KDD (50 total). Cross-evaluated on CICIDS2017-style data without retraining; validated via Kruskal-Wallis test.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">SciPy</span><span class="tag">Feature Eng</span><span class="tag">Streamlit</span></div>
+          <a href="https://github.com/smitkolapte761-pixel/paper1-nids-ml" target="_blank" rel="noopener">GitHub Repository →</a>
+        </article>
+
+        <article class="card">
+          <h3>Wireless Signal Modulation (AMC)</h3>
+          <div class="meta">11 Modulations · 86 IQ Features · 97.73% High SNR</div>
+          <p>Automatic modulation classification across 10 SNR levels (-20 dB to +16 dB) benchmarking five classical ML models and isolating the sharp transition zone between -4 dB and +4 dB with reproducible pipelines and Streamlit demo.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Signal Processing</span><span class="tag">Extra Trees</span><span class="tag">Streamlit</span></div>
+          <a href="https://github.com/smitkolapte761-pixel/-paper2-wireless-ml-" target="_blank" rel="noopener">GitHub Repository →</a>
+        </article>
+
+        <article class="card">
+          <h3>Skin Cancer Detection (Demo)</h3>
+          <div class="meta">3,297 Dermoscopic Images · 75.76% Acc (SVM)</div>
+          <p>Image-classification Streamlit web app for Benign/Malignant lesion demos using OpenCV and SVM with transparent recall-limitation documentation (educational/research demo only, not medical diagnosis).</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">SVM</span><span class="tag">Streamlit</span></div>
+          <a href="https://github.com/smitkolapte761-pixel/Skin-cancer-benign-and-malignant-detection" target="_blank" rel="noopener">GitHub Repository →</a>
+        </article>
+
+        <article class="card">
+          <h3>NayePankh AI Volunteer Portal</h3>
+          <div class="meta">Flask · SQLite · Gemini AI Chatbot</div>
+          <p>AI-powered volunteer management web system built for student engagement and NGO operations with an integrated Gemini conversational assistant.</p>
+          <div class="tags"><span class="tag">Flask</span><span class="tag">SQLite</span><span class="tag">Gemini AI</span><span class="tag">HTML/CSS</span></div>
+          <a href="https://github.com/smitkolapte761-pixel/nayepankh-ai-volunteer-portal" target="_blank" rel="noopener">GitHub Repository →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="card"><h3>Languages & Data</h3><p>Python, SQL (Advanced), C++, C#, JavaScript, Pandas, NumPy, SciPy</p></div>
+        <div class="card"><h3>AI / ML & Agentic Systems</h3><p>PyTorch, scikit-learn, Deep RL (DQN), CNN-LSTM, MC-Dropout, OpenCV, AutoGen, CrewAI, n8n, Gemini 2.5 Flash</p></div>
+        <div class="card"><h3>Web, APIs & BI</h3><p>React (Certified), REST APIs (Certified), Flask, Streamlit, Power BI, Matplotlib, Seaborn</p></div>
+        <div class="card"><h3>DevOps & Security</h3><p>Git, GitHub Actions, Jenkins, Docker, Linux, Automated Testing, OWASP Basics, PBKDF2 Vaulting</p></div>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <h2>Verified Certifications & Internship Records</h2>
+      <p class="section-lead">All credentials carry verifiable IDs or URLs.</p>
+      <div style="overflow-x:auto;">
+        <table class="cert-table">
+          <thead><tr><th>Credential</th><th>Issuer</th><th>Date</th><th>Verification / ID</th></tr></thead>
+          <tbody>
+            <tr><td>OfEd Credit Statement — <strong>170 Verified Hours</strong> (4 Credits / 20 AICTE pts)</td><td>OfEd (GiglyAI)</td><td>19 Dec 2026</td><td class="cert-id"><a href="https://ofed.app/v/levDaZM-Knot" target="_blank" rel="noopener">levDaZM-Knot</a></td></tr>
+            <tr><td>OfEd Practitioner Certificate (60 verified hrs)</td><td>OfEd (GiglyAI)</td><td>15 Dec 2026</td><td class="cert-id"><a href="https://ofed.app/v/XjUvvWPLIMaB" target="_blank" rel="noopener">XjUvvWPLIMaB</a></td></tr>
+            <tr><td>OfEd AI Skills — Using AI Tools at Work (10/10, UNESCO-aligned)</td><td>OfEd (GiglyAI)</td><td>13 Dec 2026</td><td class="cert-id"><a href="https://ofed.app/v/-A5IwZFuEd80" target="_blank" rel="noopener">-A5IwZFuEd80</a></td></tr>
+            <tr><td>OfEd Foundation Certificate (36 verified hrs)</td><td>OfEd (GiglyAI)</td><td>8 Dec 2026</td><td class="cert-id"><a href="https://ofed.app/v/Q32Scr1p_KZu" target="_blank" rel="noopener">Q32Scr1p_KZu</a></td></tr>
+            <tr><td>OfEd Internship Confirmation Letter</td><td>OfEd (GiglyAI)</td><td>1 Dec 2026</td><td class="cert-id"><a href="https://ofed.app/v/TNcHnwyJ9HMv" target="_blank" rel="noopener">TNcHnwyJ9HMv</a></td></tr>
+            <tr><td>Software Engineer (Role Certification)</td><td>HackerRank</td><td>22 Jul 2026</td><td class="cert-id">8ED2FDF1CE9D</td></tr>
+            <tr><td>Software Engineer Intern (Role Certification)</td><td>HackerRank</td><td>22 Jul 2026</td><td class="cert-id">82FE32753B96</td></tr>
+            <tr><td>Frontend Developer (React)</td><td>HackerRank</td><td>22 Jul 2026</td><td class="cert-id">87BBAA25B09D</td></tr>
+            <tr><td>Rest API (Intermediate)</td><td>HackerRank</td><td>22 Jul 2026</td><td class="cert-id">145786DFC5C4</td></tr>
+            <tr><td>SQL (Advanced)</td><td>HackerRank</td><td>22 Jul 2026</td><td class="cert-id">B678D3AB5C3E</td></tr>
+            <tr><td>Building Agent using AutoGen</td><td>Analytics Vidhya</td><td>27 Jul 2026</td><td class="cert-id">ki00xuxxx1</td></tr>
+            <tr><td>Introduction to CrewAI: Researcher Assistant Agent</td><td>Analytics Vidhya</td><td>27 Jul 2026</td><td class="cert-id">kgddspz0pk</td></tr>
+            <tr><td>Building a Customized Newsletter AI Agent</td><td>Analytics Vidhya</td><td>27 Jul 2026</td><td class="cert-id">frgv7eacu1</td></tr>
+            <tr><td>n8n: A Complete Guide to the Automation Tool</td><td>Analytics Vidhya</td><td>27 Jul 2026</td><td class="cert-id">i6s9ltgqvi</td></tr>
+            <tr><td>Exploratory Data Analysis with Python & GenAI</td><td>Analytics Vidhya</td><td>27 Jul 2026</td><td class="cert-id">gjwo8tu9ux</td></tr>
+            <tr><td>Pandas for Data Analysis in Python</td><td>Analytics Vidhya</td><td>27 Jul 2026</td><td class="cert-id">uiz3gv8tke</td></tr>
+            <tr><td>Analyzing Data with Power BI</td><td>Analytics Vidhya</td><td>27 Jul 2026</td><td class="cert-id">hcidwbyywr</td></tr>
+            <tr><td>Vibe Coding with Replit</td><td>Analytics Vidhya</td><td>27 Jul 2026</td><td class="cert-id">mr9myx4ysy</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Get in Touch</h2>
+      <div class="note">
+        <strong>Location:</strong> Mumbai, India (Open to Remote / WFH / Hybrid / On-site)<br/>
+        <strong>Email:</strong> <a href="mailto:smitkolapte761@gmail.com">smitkolapte761@gmail.com</a><br/>
+        <strong>Phone:</strong> +91-9022814945<br/>
+        <strong>GitHub:</strong> <a href="https://github.com/smitkolapte761-pixel" target="_blank" rel="noopener">github.com/smitkolapte761-pixel</a><br/>
+        <strong>OfEd Student Passport:</strong> <a href="https://ofed.app/u/smitkolapte761" target="_blank" rel="noopener">ofed.app/u/smitkolapte761</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 Smit Ravi Kolapte · Deployed via GitHub Pages.</div>
+  </footer>
+</body>
+</html>
