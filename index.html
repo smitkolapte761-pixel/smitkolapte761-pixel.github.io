@@ -1,294 +1,1232 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smit Ravi Kolapte — AI/ML & Software Engineering Portfolio</title>
+  <title>Smit Ravi Kolapte — AI/ML, Agentic AI & Full-Stack Engineer</title>
+  <meta name="description" content="Portfolio of Smit Ravi Kolapte — B.E. CSE (AI & ML) '28 at TSEC Mumbai, OfEd AI Intern (170 verified hrs). Multi-Agent AI, Deep RL, FastAPI, React & AIOps." />
+  <meta property="og:title" content="Smit Ravi Kolapte — AI/ML & Full-Stack Engineer" />
+  <meta property="og:description" content="Explore PauseGraph v1.0, SwarmNet-Evo, Meta Agent System, SentinelAI, ML research & 16+ verified credentials." />
+  <meta property="og:image" content="https://smitkolapte761-pixel.github.io/assets/pausegraph_xray.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --card: #162033;
-      --border: #24324a;
-      --text: #e5e7eb;
+      --bg: #050814;
+      --bg-elev: #0b1120;
+      --surface: rgba(15, 23, 42, 0.72);
+      --surface-solid: #0f172a;
+      --surface-hover: rgba(24, 37, 68, 0.86);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(56, 189, 248, 0.38);
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
       --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --green: #34d399;
+      --cyan: #38bdf8;
+      --indigo: #818cf8;
+      --emerald: #34d399;
       --amber: #fbbf24;
+      --rose: #fb7185;
+      --grid-color: rgba(148, 163, 184, 0.055);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      --nav-bg: rgba(5, 8, 20, 0.74);
+      --radius: 18px;
     }
+    html[data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-elev: #ffffff;
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #ffffff;
+      --surface-hover: #ffffff;
+      --border: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(2, 132, 199, 0.45);
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #475569;
+      --cyan: #0284c7;
+      --indigo: #4f46e5;
+      --emerald: #059669;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --grid-color: rgba(15, 23, 42, 0.045);
+      --shadow: 0 18px 42px rgba(15, 23, 42, 0.10);
+      --nav-bg: rgba(244, 247, 251, 0.82);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
-      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 42%);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.62;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    a { color: var(--accent); text-decoration: none; }
+    a { color: var(--cyan); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* Ambient Aurora + Architectural Grid */
+    .bg-fx {
+      position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 45% at 15% 10%, rgba(56, 189, 248, 0.16), transparent 65%),
+        radial-gradient(ellipse 55% 45% at 85% 18%, rgba(129, 140, 248, 0.17), transparent 65%),
+        radial-gradient(ellipse 50% 40% at 50% 95%, rgba(52, 211, 153, 0.10), transparent 65%);
+      animation: aurora 16s ease-in-out infinite alternate;
+    }
+    .bg-grid {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background-image:
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 28%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 28%, #000 35%, transparent 100%);
+    }
+    @keyframes aurora {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.06) translate3d(-1.5%, 1.2%, 0); }
+    }
+
+    /* Scroll Progress */
+    .scroll-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 120;
+      background: linear-gradient(90deg, var(--cyan), var(--indigo), var(--emerald));
+      transition: width 0.08s linear;
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Floating Glass Navbar */
     header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(11, 17, 32, 0.88);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      position: sticky; top: 14px; z-index: 60; padding: 0 16px; margin-top: 14px;
     }
-    nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-    .brand { font-weight: 700; letter-spacing: 0.3px; color: #fff; }
-    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
-    .nav-links a { color: var(--muted); }
-    .nav-links a:hover { color: #fff; text-decoration: none; }
-    .hero { padding: 72px 0 56px; }
-    .pill {
-      display: inline-block; padding: 5px 12px; border-radius: 999px;
-      background: var(--accent-soft); color: var(--accent);
-      font-size: 0.82rem; font-weight: 600; margin-bottom: 16px;
-      border: 1px solid rgba(56, 189, 248, 0.25);
+    nav {
+      max-width: 1140px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 58px; padding: 0 18px 0 20px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.18);
     }
-    h1 { font-size: clamp(2.1rem, 4.6vw, 3.25rem); line-height: 1.15; margin-bottom: 14px; }
-    .subtitle { max-width: 720px; color: var(--muted); font-size: 1.05rem; margin-bottom: 24px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1rem; color: var(--text);
+      text-decoration: none !important;
+    }
+    .brand-dot {
+      width: 28px; height: 28px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--cyan), var(--indigo));
+      display: grid; place-items: center; color: #050814; font-size: 0.78rem; font-weight: 800;
+      font-family: "JetBrains Mono", monospace;
+    }
+    .nav-links { display: flex; align-items: center; gap: 6px; }
+    .nav-links a {
+      font-size: 0.87rem; font-weight: 500; color: var(--muted);
+      padding: 6px 12px; border-radius: 999px; transition: all 0.18s ease;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--text); background: rgba(148, 163, 184, 0.14); text-decoration: none;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); cursor: pointer;
+      display: grid; place-items: center; transition: all 0.18s ease; font-size: 0.95rem;
+    }
+    .icon-btn:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .menu-toggle { display: none; }
+
+    /* Hero Bento */
+    .hero { padding: 54px 0 42px; }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 28px; align-items: stretch;
+    }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(52, 211, 153, 0.11);
+      border: 1px solid rgba(52, 211, 153, 0.30);
+      color: var(--emerald); font-size: 0.8rem; font-weight: 600; margin-bottom: 18px;
+    }
+    .pulse {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); }
+      70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2.55rem, 5.2vw, 4.15rem);
+      line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 14px;
+    }
+    .grad-text {
+      background: linear-gradient(120deg, var(--cyan) 10%, var(--indigo) 55%, var(--emerald) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .role-line {
+      font-family: "JetBrains Mono", monospace;
+      font-size: clamp(0.95rem, 1.5vw, 1.12rem);
+      color: var(--cyan); min-height: 1.7em; margin-bottom: 16px; font-weight: 500;
+    }
+    .caret { display: inline-block; width: 2px; height: 1.05em; background: var(--cyan); vertical-align: middle; margin-left: 2px; animation: blink 0.9s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .hero-copy { color: var(--muted); font-size: 1.02rem; max-width: 610px; margin-bottom: 24px; }
+    .hero-copy strong { color: var(--text); font-weight: 600; }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
     .btn {
-      padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 0.92rem;
-      border: 1px solid var(--border); background: var(--card); color: #fff;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 12px; font-size: 0.9rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      cursor: pointer; transition: all 0.2s cubic-bezier(.2,.8,.2,1);
+      text-decoration: none !important;
     }
-    .btn:hover { transform: translateY(-1px); border-color: var(--accent); text-decoration: none; }
-    .btn-primary { background: var(--accent); color: #0b1120; border-color: var(--accent); }
-    .stats {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px; margin-top: 24px;
+    .btn:hover { transform: translateY(-2px); border-color: var(--border-strong); background: var(--surface-hover); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--indigo));
+      color: #050814; border-color: transparent;
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.25);
     }
-    .stat {
+    .btn-primary:hover { filter: brightness(1.08); box-shadow: 0 14px 34px rgba(56, 189, 248, 0.36); color: #050814; }
+    .social-mini { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.85rem; color: var(--muted); }
+    .social-mini a { color: var(--text-soft); display: inline-flex; align-items: center; gap: 5px; font-weight: 500; }
+    .social-mini a:hover { color: var(--cyan); text-decoration: none; }
+
+    /* Hero Right Bento (Terminal + Progress) */
+    .hero-side { display: flex; flex-direction: column; gap: 14px; }
+    .glass {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .terminal { overflow: hidden; flex: 1; display: flex; flex-direction: column; }
+    .term-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px; border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      font-family: "JetBrains Mono", monospace; font-size: 0.76rem; color: var(--muted);
+    }
+    .dots { display: flex; gap: 6px; }
+    .dots span { width: 10px; height: 10px; border-radius: 50%; }
+    .dots .r { background: #fb7185; } .dots .y { background: #fbbf24; } .dots .g { background: #34d399; }
+    .term-body {
+      padding: 16px 18px; font-family: "JetBrains Mono", monospace; font-size: 0.79rem;
+      line-height: 1.72; color: var(--text-soft); flex: 1;
+    }
+    .t-cmd { color: var(--emerald); }
+    .t-key { color: var(--cyan); }
+    .t-val { color: var(--amber); }
+    .t-str { color: #a7f3d0; }
+    html[data-theme="light"] .t-str { color: #047857; }
+    .t-dim { color: var(--muted); }
+
+    .ofed-mini { padding: 16px 18px; }
+    .ofed-mini-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; gap: 10px; }
+    .ofed-mini-top strong { font-size: 0.9rem; }
+    .ofed-mini-top span { font-family: "JetBrains Mono", monospace; font-size: 0.78rem; color: var(--emerald); font-weight: 600; }
+    .progress-track { height: 8px; border-radius: 999px; background: rgba(148,163,184,0.18); overflow: hidden; margin-bottom: 8px; }
+    .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--emerald), var(--cyan)); transition: width 1.3s cubic-bezier(.22,1,.36,1); }
+    .ofed-mini p { font-size: 0.78rem; color: var(--muted); }
+
+    /* Stats Strip */
+    .stats-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 26px;
+    }
+    .stat-card {
+      padding: 18px 20px; border-radius: 16px;
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .stat strong { display: block; font-size: 1.4rem; color: #fff; }
-    .stat span { font-size: 0.83rem; color: var(--muted); }
-    section { padding: 48px 0; border-top: 1px solid var(--border); }
-    h2 { font-size: 1.65rem; margin-bottom: 8px; }
-    .section-lead { color: var(--muted); margin-bottom: 26px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 20px; display: flex; flex-direction: column;
+    .stat-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .stat-num {
+      font-family: "Space Grotesk", sans-serif; font-size: 1.85rem; font-weight: 700;
+      line-height: 1.1; color: var(--text); margin-bottom: 4px;
     }
-    .card h3 { font-size: 1.12rem; margin-bottom: 6px; color: #fff; }
-    .meta { font-size: 0.82rem; color: var(--green); margin-bottom: 10px; font-weight: 600; }
-    .meta-amber { font-size: 0.82rem; color: var(--amber); margin-bottom: 10px; font-weight: 600; }
-    .card p { font-size: 0.91rem; color: var(--muted); margin-bottom: 12px; flex: 1; }
-    .card ul { margin: 0 0 12px 18px; font-size: 0.89rem; color: var(--muted); }
-    .card li { margin-bottom: 5px; }
+    .stat-label { font-size: 0.82rem; color: var(--muted); }
+
+    /* Section Headings */
+    section { padding: 72px 0 18px; }
+    .sec-eyebrow {
+      font-family: "JetBrains Mono", monospace; font-size: 0.76rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--cyan); margin-bottom: 8px;
+    }
+    h2 {
+      font-family: "Space Grotesk", sans-serif; font-size: clamp(1.85rem, 3.2vw, 2.45rem);
+      letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 10px;
+    }
+    .sec-lead { color: var(--muted); max-width: 680px; margin-bottom: 28px; font-size: 0.98rem; }
+
+    /* Filter Pills */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .pill-btn {
+      padding: 7px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .pill-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .pill-btn.active {
+      background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(129,140,248,0.22));
+      color: var(--text); border-color: var(--cyan);
+    }
+
+    /* Project Cards with Spotlight Glow */
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    }
+    .proj-card {
+      position: relative; border-radius: var(--radius); overflow: hidden;
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; flex-direction: column; cursor: pointer;
+      transition: transform 0.24s cubic-bezier(.2,.8,.2,1), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .proj-card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.28s ease;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.14), transparent 60%);
+    }
+    .proj-card:hover { transform: translateY(-4px); border-color: var(--border-strong); box-shadow: var(--shadow); }
+    .proj-card:hover::before { opacity: 1; }
+    .proj-card.featured { grid-column: span 2; }
+    .proj-card.hidden { display: none; }
+
+    .proj-media {
+      position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+      background: #080d1a; border-bottom: 1px solid var(--border);
+    }
+    .proj-card.featured .proj-media { aspect-ratio: 21 / 9; }
+    .proj-media img {
+      width: 100%; height: 100%; object-fit: cover; object-position: top center;
+      transition: transform 0.45s cubic-bezier(.2,.8,.2,1);
+    }
+    .proj-card:hover .proj-media img { transform: scale(1.035); }
+    .proj-badge {
+      position: absolute; top: 12px; left: 12px;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(5, 8, 20, 0.78); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #f8fafc; font-size: 0.72rem; font-weight: 600;
+    }
+    .proj-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; position: relative; z-index: 1; }
+    .proj-metric {
+      font-family: "JetBrains Mono", monospace; font-size: 0.74rem; color: var(--emerald);
+      font-weight: 600; margin-bottom: 6px;
+    }
+    .proj-body h3 { font-family: "Space Grotesk", sans-serif; font-size: 1.18rem; margin-bottom: 7px; color: var(--text); }
+    .proj-body p { font-size: 0.89rem; color: var(--muted); margin-bottom: 14px; flex: 1; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
     .tag {
-      font-size: 0.75rem; padding: 3px 8px; border-radius: 6px;
-      background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: #cbd5e1;
+      font-family: "JetBrains Mono", monospace; font-size: 0.71rem;
+      padding: 3px 8px; border-radius: 6px;
+      background: rgba(148, 163, 184, 0.10); border: 1px solid var(--border); color: var(--text-soft);
     }
-    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-    .cert-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    .cert-table th, .cert-table td {
-      text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border);
+    .proj-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.83rem; font-weight: 600; color: var(--cyan);
+      padding-top: 10px; border-top: 1px solid var(--border);
     }
-    .cert-table th { color: var(--muted); font-weight: 600; background: var(--surface); }
-    .cert-id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.81rem; color: var(--accent); }
-    .note {
-      background: var(--surface); border-left: 3px solid var(--accent);
-      padding: 16px 18px; border-radius: 8px; font-size: 0.92rem; color: var(--muted);
+    .proj-foot span { color: var(--muted); font-weight: 500; font-size: 0.78rem; }
+
+    /* Compact secondary project row */
+    .secondary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 18px; }
+    .mini-proj {
+      padding: 18px 20px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease; cursor: pointer;
     }
-    footer { padding: 36px 0 48px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; }
-    @media (max-width: 640px) {
-      .nav-links { gap: 10px; font-size: 0.8rem; }
-      .hero { padding: 48px 0 36px; }
+    .mini-proj:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .mini-proj h4 { font-family: "Space Grotesk", sans-serif; font-size: 1.02rem; margin-bottom: 4px; color: var(--text); }
+    .mini-proj p { font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; }
+
+    /* Experience Timeline */
+    .exp-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 18px; }
+    .exp-card { padding: 26px; }
+    .exp-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .exp-title { font-family: "Space Grotesk", sans-serif; font-size: 1.28rem; color: var(--text); }
+    .exp-org { font-size: 0.92rem; color: var(--cyan); font-weight: 600; }
+    .exp-date {
+      font-family: "JetBrains Mono", monospace; font-size: 0.76rem; padding: 5px 10px;
+      border-radius: 999px; background: rgba(52,211,153,0.12); color: var(--emerald);
+      border: 1px solid rgba(52,211,153,0.28); align-self: flex-start; font-weight: 600;
+    }
+    .exp-list { margin: 14px 0 18px 18px; font-size: 0.91rem; color: var(--text-soft); }
+    .exp-list li { margin-bottom: 8px; }
+    .hour-bar {
+      display: flex; height: 12px; border-radius: 999px; overflow: hidden;
+      background: rgba(148,163,184,0.14); gap: 2px; margin: 14px 0 10px;
+    }
+    .hb-seg { height: 100%; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.75rem; color: var(--muted); margin-bottom: 16px; }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .legend i { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+
+    /* Skills Bento */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-card { padding: 22px; }
+    .skill-card.wide { grid-column: span 2; }
+    .skill-icon {
+      width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+      font-size: 1.15rem; margin-bottom: 12px;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+    .skill-card h3 { font-family: "Space Grotesk", sans-serif; font-size: 1.06rem; margin-bottom: 10px; }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      font-size: 0.8rem; padding: 5px 10px; border-radius: 8px;
+      background: rgba(148, 163, 184, 0.09); border: 1px solid var(--border); color: var(--text-soft);
+      font-weight: 500;
+    }
+    .chip.hi { border-color: rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.10); color: var(--text); }
+
+    /* Credentials Explorer */
+    .cred-controls {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 18px;
+    }
+    .search-box {
+      padding: 9px 14px; border-radius: 12px; width: 270px; max-width: 100%;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      font-size: 0.88rem; outline: none; transition: border-color 0.18s ease;
+    }
+    .search-box:focus { border-color: var(--cyan); }
+    .cred-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .cred-card {
+      padding: 15px 17px; border-radius: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .cred-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .cred-meta { font-size: 0.74rem; font-weight: 600; margin-bottom: 2px; }
+    .cred-meta.ofed { color: var(--emerald); }
+    .cred-meta.hr { color: var(--cyan); }
+    .cred-meta.av { color: var(--indigo); }
+    .cred-title { font-size: 0.9rem; font-weight: 600; color: var(--text); line-height: 1.3; }
+    .cred-date { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+    .cred-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; shrink: 0; }
+    .id-chip {
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem;
+      padding: 4px 8px; border-radius: 7px; cursor: pointer;
+      background: rgba(148,163,184,0.11); border: 1px solid var(--border); color: var(--text-soft);
+      white-space: nowrap; transition: all 0.16s ease;
+    }
+    .id-chip:hover { border-color: var(--cyan); color: var(--cyan); }
+    .verify-link { font-size: 0.74rem; font-weight: 600; color: var(--emerald); white-space: nowrap; }
+
+    /* Contact Card */
+    .contact-bento {
+      padding: 36px; text-align: center; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(23, 37, 84, 0.78));
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+    html[data-theme="light"] .contact-bento {
+      background: linear-gradient(135deg, #ffffff, #e0f2fe);
+      border-color: rgba(2, 132, 199, 0.25);
+    }
+    .contact-bento h2 { margin-bottom: 10px; }
+    .contact-bento p { color: var(--muted); max-width: 560px; margin: 0 auto 24px; }
+    .contact-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+    footer {
+      padding: 36px 0 48px; margin-top: 48px;
+      border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.84rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+
+    /* Case Study Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100; display: none;
+      align-items: center; justify-content: center; padding: 20px;
+      background: rgba(3, 6, 14, 0.78); backdrop-filter: blur(10px);
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .modal {
+      width: 100%; max-width: 820px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface-solid); border: 1px solid var(--border-strong);
+      border-radius: 22px; box-shadow: 0 32px 90px rgba(0,0,0,0.65);
+      animation: slideUp 0.24s cubic-bezier(.2,.8,.2,1);
+    }
+    @keyframes slideUp { from { transform: translateY(18px) scale(0.98); opacity: 0; } to { transform: none; opacity: 1; } }
+    .modal-img { width: 100%; max-height: 360px; object-fit: contain; background: #070c18; border-bottom: 1px solid var(--border); }
+    .modal-body { padding: 26px 28px 30px; }
+    .modal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 12px; }
+    .modal-top h3 { font-family: "Space Grotesk", sans-serif; font-size: 1.55rem; }
+    .modal-close {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border);
+      background: transparent; color: var(--text); cursor: pointer; font-size: 1.15rem; flex-shrink: 0;
+    }
+    .modal-close:hover { background: rgba(148,163,184,0.16); }
+    .modal-metrics {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px; margin: 16px 0;
+    }
+    .mm-box { padding: 11px 13px; border-radius: 12px; background: rgba(148,163,184,0.08); border: 1px solid var(--border); }
+    .mm-box strong { display: block; font-family: "Space Grotesk", sans-serif; font-size: 1.12rem; color: var(--cyan); }
+    .mm-box span { font-size: 0.74rem; color: var(--muted); }
+    .modal-note {
+      margin-top: 14px; padding: 11px 14px; border-radius: 10px;
+      background: rgba(251, 191, 36, 0.08); border-left: 3px solid var(--amber);
+      font-size: 0.82rem; color: var(--text-soft);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #0f172a; color: #f8fafc; border: 1px solid var(--emerald);
+      padding: 10px 18px; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 200;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.2,.8,.2,1); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid, .exp-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .proj-card.featured { grid-column: span 2; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .skill-card.wide { grid-column: span 2; }
+      .cred-grid { grid-template-columns: 1fr; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none; position: absolute; top: 68px; left: 16px; right: 16px;
+        flex-direction: column; background: var(--surface-solid); border: 1px solid var(--border);
+        border-radius: 18px; padding: 12px; box-shadow: var(--shadow);
+      }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: grid; }
+      .projects-grid, .secondary-grid, .skills-grid { grid-template-columns: 1fr; }
+      .proj-card.featured, .skill-card.wide { grid-column: span 1; }
+      .proj-card.featured .proj-media { aspect-ratio: 16 / 9; }
+      .contact-bento { padding: 26px 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
+  <div class="bg-fx"></div>
+  <div class="bg-grid"></div>
+  <div class="scroll-bar" id="scrollBar"></div>
+
   <header>
-    <div class="container">
-      <nav>
-        <div class="brand">Smit Kolapte</div>
-        <div class="nav-links">
-          <a href="#experience">Experience</a>
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#certifications">Certifications</a>
-          <a href="#contact">Contact</a>
-        </div>
-      </nav>
-    </div>
+    <nav>
+      <a class="brand" href="#top"><span class="brand-dot">SK</span>Smit Kolapte</a>
+      <div class="nav-links" id="navLinks">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeBtn" title="Toggle light/dark theme" aria-label="Toggle theme">☀️</button>
+        <button class="icon-btn menu-toggle" id="menuBtn" aria-label="Menu">☰</button>
+      </div>
+    </nav>
   </header>
 
-  <main class="container">
+  <main class="container" id="top">
+    <!-- HERO -->
     <div class="hero">
-      <div class="pill">Open to AI/ML, GenAI & Software Engineering Internships · Mumbai & Remote</div>
-      <h1>Hi, I'm Smit Ravi Kolapte.</h1>
-      <p class="subtitle">
-        Third-year B.E. CSE (AI & ML) student at Thakur Shyamnarayan Engineering College (TSEC), University of Mumbai (2024–2028, CGPA 7.32).
-        AI & Digital Innovation Intern at OfEd Campus Program (<strong>170 verified hours</strong>). I build multi-agent AI platforms, AIOps self-healing systems, Deep RL / ensemble ML pipelines, and API-backed web apps.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/smitkolapte761-pixel" target="_blank" rel="noopener">View GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/smit-kolapte/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://ofed.app/u/smitkolapte761" target="_blank" rel="noopener">OfEd Student Passport</a>
-        <a class="btn" href="mailto:smitkolapte761@gmail.com">Email Me</a>
+      <div class="hero-grid">
+        <div>
+          <div class="status-pill"><span class="pulse"></span>Open to AI/ML, GenAI & SDE Internships · Mumbai & Remote</div>
+          <h1>Smit Ravi <span class="grad-text">Kolapte.</span></h1>
+          <div class="role-line">&gt; <span id="typewriter"></span><span class="caret"></span></div>
+          <p class="hero-copy">
+            Third-year B.E. CSE (AI & ML) student at <strong>TSEC, University of Mumbai</strong> (2024–2028 · CGPA <strong>7.32</strong>).
+            <strong>OfEd AI & Digital Innovation Intern</strong> with <strong>170 verified hours</strong>. I engineer full-stack AI apps, multi-agent platforms, self-healing AIOps pipelines, and statistically validated ML research.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#projects">Explore Projects ↓</a>
+            <a class="btn" href="https://www.linkedin.com/in/smit-kolapte/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a class="btn" href="https://github.com/smitkolapte761-pixel" target="_blank" rel="noopener">GitHub ↗</a>
+            <button class="btn" onclick="copyText('smitkolapte761@gmail.com', 'Email copied!')">Copy Email</button>
+          </div>
+          <div class="social-mini">
+            <a href="https://ofed.app/u/smitkolapte761" target="_blank" rel="noopener">🪪 OfEd Passport (170h)</a>
+            <a href="https://ofed.app/v/levDaZM-Knot" target="_blank" rel="noopener">📜 4-Credit Statement</a>
+            <span>📍 Mumbai, Maharashtra, India</span>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <div class="glass terminal">
+            <div class="term-head">
+              <div class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+              <span>smit@mumbai — profile.json</span>
+            </div>
+            <div class="term-body">
+              <div><span class="t-cmd">$</span> cat smit_profile.json</div>
+              <div>{</div>
+              <div>&nbsp;&nbsp;<span class="t-key">"degree"</span>: <span class="t-str">"B.E. CSE (AI &amp; ML) '28"</span>,</div>
+              <div>&nbsp;&nbsp;<span class="t-key">"college"</span>: <span class="t-str">"TSEC, Mumbai Univ."</span>,</div>
+              <div>&nbsp;&nbsp;<span class="t-key">"ofed_verified_hrs"</span>: <span class="t-val">170</span>,</div>
+              <div>&nbsp;&nbsp;<span class="t-key">"ugc_credits_eligible"</span>: <span class="t-val">4</span>,</div>
+              <div>&nbsp;&nbsp;<span class="t-key">"flagship"</span>: <span class="t-str">"PauseGraph v1.0"</span>,</div>
+              <div>&nbsp;&nbsp;<span class="t-key">"tests_passing"</span>: <span class="t-str">"48/48 + 17/17"</span>,</div>
+              <div>&nbsp;&nbsp;<span class="t-key">"certs"</span>: <span class="t-val">16</span> <span class="t-dim">// 5 HR + 8 AV + 3 OfEd</span></div>
+              <div>}</div>
+            </div>
+          </div>
+
+          <div class="glass ofed-mini">
+            <div class="ofed-mini-top">
+              <strong>OfEd Internship Track · Founding Batch</strong>
+              <span>170 / 180 hrs (94%)</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="ofedBar"></div></div>
+            <p>10 verified hours from <strong>Advanced (180h)</strong> &amp; OfEd Fellowship eligibility · Faculty Mentor: Samadhan Patil</p>
+          </div>
+        </div>
       </div>
-      <div class="stats">
-        <div class="stat"><strong>170 hrs</strong><span>OfEd Verified Internship Hours</span></div>
-        <div class="stat"><strong>8+</strong><span>Public AI, ML & DevOps Repos</span></div>
-        <div class="stat"><strong>15+</strong><span>Verified Certs & Credentials</span></div>
-        <div class="stat"><strong>7.32 / 10</strong><span>B.E. CSE (AI & ML) CGPA</span></div>
+
+      <div class="stats-strip reveal">
+        <div class="stat-card"><div class="stat-num"><span class="counter" data-target="170">0</span>h</div><div class="stat-label">Verified OfEd Internship Hours</div></div>
+        <div class="stat-card"><div class="stat-num"><span class="counter" data-target="16">0</span></div><div class="stat-label">Verified Certs (HR · AV · OfEd)</div></div>
+        <div class="stat-card"><div class="stat-num"><span class="counter" data-target="65">0</span>+</div><div class="stat-label">Automated Tests Passing</div></div>
+        <div class="stat-card"><div class="stat-num">7.32</div><div class="stat-label">CGPA / 10 · 5th Sem Completed</div></div>
       </div>
     </div>
 
-    <section id="experience">
-      <h2>Experience & Education</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>AI & Digital Innovation Intern — OfEd Campus Program (GiglyAI)</h3>
-          <div class="meta">16 Nov 2026 – 7 Feb 2027 · Online (Unpaid, Educational) · 170 Verified Hours</div>
-          <ul>
-            <li>Founding batch (Cohort Maharashtra) — eligible for <strong>4 UGC credits</strong> (UG maximum) and <strong>20 AICTE activity points</strong> as of 19 Dec 2026.</li>
-            <li>Completed faculty-stamped Brief 1 (30h), Brief 2 (30h), Project Proposal (10h), Build Checkpoints (50h), and Final Project (50h); mentored by Samadhan Patil.</li>
-            <li>Earned Foundation Certificate (36h, 8 Dec 2026), <strong>AI Skills Certificate (10/10, UNESCO-aligned, 13 Dec 2026)</strong>, and Practitioner Certificate (60h, 15 Dec 2026).</li>
+    <!-- PROJECTS -->
+    <section id="projects" class="reveal">
+      <div class="sec-eyebrow">01 · Selected Work</div>
+      <h2>Shipped Projects &amp; Research Systems</h2>
+      <p class="sec-lead">Click any project to inspect its architecture, real repository metrics, honest evaluation notes, and source code.</p>
+
+      <div class="filter-bar" id="projFilters">
+        <button class="pill-btn active" data-filter="all">All (8)</button>
+        <button class="pill-btn" data-filter="fullstack">Full-Stack AI</button>
+        <button class="pill-btn" data-filter="agents">Multi-Agent &amp; LLM</button>
+        <button class="pill-btn" data-filter="ml">ML &amp; Research</button>
+        <button class="pill-btn" data-filter="aiops">AIOps &amp; Security</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <!-- PauseGraph (Featured) -->
+        <article class="proj-card featured" data-cat="fullstack ml" data-id="pausegraph">
+          <div class="proj-media">
+            <img src="assets/pausegraph_demo.gif" alt="PauseGraph v1.0 animated walkthrough" loading="lazy" />
+            <span class="proj-badge">⭐ OfEd Final Project</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-metric">17/17 pytest · 0.8647 Macro-F1 (+43.22 pp vs baseline) · Zero Paid APIs</div>
+            <h3>PauseGraph v1.0 — Vocal-Hesitation &amp; Causal-Skip X-Ray</h3>
+            <p>Full-stack diagnostic web app aligning millisecond vocal-hesitation DSP physics (<code>faster-whisper</code> timestamps + speaker-normalized pauses/WPM) onto an interactive SVG Causal DAG with clickable 3.2s Voice Mirror replay and Attempt 1 vs. 2 diff.</p>
+            <div class="tags"><span class="tag">FastAPI</span><span class="tag">React 18</span><span class="tag">TypeScript</span><span class="tag">SQLite</span><span class="tag">faster-whisper</span><span class="tag">DSP</span></div>
+            <div class="proj-foot"><span>Click for Case Study &amp; Metrics</span>Open Details →</div>
+          </div>
+        </article>
+
+        <!-- Meta Agent -->
+        <article class="proj-card" data-cat="agents aiops" data-id="meta_agent">
+          <div class="proj-media">
+            <img src="assets/meta_agent_arch.png" alt="Meta Agent System six-system architecture" loading="lazy" />
+            <span class="proj-badge">17+ Agents</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-metric">6 Subsystems · Gemini 2.5 Flash · OWASP 20+ Checks</div>
+            <h3>Meta Agent System</h3>
+            <p>Multi-agent orchestration platform with priority task queue, shared memory, autonomous planning brain, PBKDF2 secrets vault, OWASP code scanner, CLI, Telegram bot, and web dashboard.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Agentic AI</span><span class="tag">Gemini 2.5</span><span class="tag">OWASP</span></div>
+            <div class="proj-foot"><span>Click for Architecture</span>Open Details →</div>
+          </div>
+        </article>
+
+        <!-- SwarmNet-Evo -->
+        <article class="proj-card" data-cat="ml aiops" data-id="swarmnet">
+          <div class="proj-media">
+            <img src="assets/swarmnet_arch.png" alt="SwarmNet-Evo seven-layer architecture" loading="lazy" />
+            <span class="proj-badge">48/48 Tests</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-metric">96.0% PDR vs 82.3% OLSR · 99.97% NSL-KDD · 0.008 ECE</div>
+            <h3>SwarmNet-Evo</h3>
+            <p>Seven-layer SDN wireless mesh framework combining ACO/PSO/GA routing, Dueling/Double DQN (1,500 episodes), Ensemble LSTM + MC-Dropout uncertainty calibration, fuzzy fusion &amp; protocol rollback.</p>
+            <div class="tags"><span class="tag">PyTorch</span><span class="tag">Deep RL</span><span class="tag">LSTM</span><span class="tag">Docker</span></div>
+            <div class="proj-foot"><span>Click for Benchmarks</span>Open Details →</div>
+          </div>
+        </article>
+
+        <!-- SentinelAI -->
+        <article class="proj-card" data-cat="aiops ml" data-id="sentinel_ai">
+          <div class="proj-media">
+            <img src="assets/sentinel_arch.png" alt="SentinelAI self-healing AIOps architecture" loading="lazy" />
+            <span class="proj-badge">AIOps</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-metric">99.90% CNN-LSTM Synth Test · vs 48.77% AdaBoost</div>
+            <h3>SentinelAI — Self-Healing AIOps</h3>
+            <p>Predictive infrastructure platform integrating Z-score anomaly detection, a 68,645-param PyTorch CNN-LSTM failure predictor (5 classes), automated remediation, dashboard &amp; test suite.</p>
+            <div class="tags"><span class="tag">PyTorch</span><span class="tag">CNN-LSTM</span><span class="tag">Z-Score</span><span class="tag">CI/CD</span></div>
+            <div class="proj-foot"><span>Click for Details</span>Open Details →</div>
+          </div>
+        </article>
+
+        <!-- NIDS -->
+        <article class="proj-card" data-cat="ml aiops" data-id="nids">
+          <div class="proj-media">
+            <img src="assets/nids_cross.png" alt="NIDS cross-dataset evaluation chart" loading="lazy" />
+            <span class="proj-badge">Research</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-metric">97.55% LR Acc · 97.03% Cross-Dataset · p = 0.028</div>
+            <h3>Network Intrusion Detection (NIDS)</h3>
+            <p>Adds 17 statistical, FFT spectral, distributional, and autocorrelation features to NSL-KDD (50 total), cross-evaluated on CICIDS2017-style data without retraining + Kruskal-Wallis validation.</p>
+            <div class="tags"><span class="tag">scikit-learn</span><span class="tag">SciPy</span><span class="tag">NSL-KDD</span><span class="tag">Streamlit</span></div>
+            <div class="proj-foot"><span>Click for Results</span>Open Details →</div>
+          </div>
+        </article>
+
+        <!-- Wireless AMC -->
+        <article class="proj-card" data-cat="ml" data-id="wireless">
+          <div class="proj-media">
+            <img src="assets/wireless_snr.png" alt="Wireless modulation accuracy across SNR levels" loading="lazy" />
+            <span class="proj-badge">Signal ML</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-metric">11 Modulations · 86 IQ Features · 97.73% High SNR</div>
+            <h3>Wireless Signal Modulation (AMC)</h3>
+            <p>Benchmarks five classical ML classifiers across 10 SNR levels (-20 dB to +16 dB) on raw IQ features, isolating the sharp accuracy transition zone between -4 dB and +4 dB with Streamlit demo.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Signal DSP</span><span class="tag">Extra Trees</span><span class="tag">Streamlit</span></div>
+            <div class="proj-foot"><span>Click for Results</span>Open Details →</div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Secondary Row -->
+      <div class="secondary-grid">
+        <div class="mini-proj" data-cat="ml fullstack" data-id="skin_cancer" onclick="openModal('skin_cancer')">
+          <div>
+            <h4>Skin Cancer Detection (Educational Demo)</h4>
+            <p>OpenCV + SVM image classifier on 3,297 Kaggle dermoscopic images (75.76% acc) with Streamlit upload app &amp; transparent recall notes.</p>
+            <div class="tags" style="margin:0;"><span class="tag">OpenCV</span><span class="tag">SVM</span><span class="tag">Streamlit</span></div>
+          </div>
+          <span style="color:var(--cyan);font-weight:700;flex-shrink:0;">→</span>
+        </div>
+        <div class="mini-proj" data-cat="fullstack agents" data-id="nayepankh" onclick="openModal('nayepankh')">
+          <div>
+            <h4>NayePankh AI Volunteer Portal</h4>
+            <p>AI-powered volunteer management portal for NGO operations built with Flask, SQLite, and an integrated Gemini AI chatbot.</p>
+            <div class="tags" style="margin:0;"><span class="tag">Flask</span><span class="tag">SQLite</span><span class="tag">Gemini AI</span></div>
+          </div>
+          <span style="color:var(--cyan);font-weight:700;flex-shrink:0;">→</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & EDUCATION -->
+    <section id="experience" class="reveal">
+      <div class="sec-eyebrow">02 · Journey</div>
+      <h2>Experience &amp; Education</h2>
+      <div class="exp-grid">
+        <div class="glass exp-card">
+          <div class="exp-head">
+            <div>
+              <div class="exp-title">AI &amp; Digital Innovation Intern</div>
+              <div class="exp-org">OfEd Campus Program (GiglyAI) · Remote, Online (Unpaid)</div>
+            </div>
+            <span class="exp-date">Nov 2026 – Feb 2027</span>
+          </div>
+          <p style="font-size:0.86rem;color:var(--muted);">Cohort Maharashtra (Founding Batch) · Faculty Mentor: <strong>Samadhan Patil</strong> (TSEC) · Eligible for <strong>4 UGC credits</strong> &amp; <strong>20 AICTE points</strong></p>
+
+          <div class="hour-bar" title="170 verified hours out of 180">
+            <div class="hb-seg" style="width:16.7%;background:#38bdf8;" title="Brief 1: 30h"></div>
+            <div class="hb-seg" style="width:16.7%;background:#818cf8;" title="Brief 2: 30h"></div>
+            <div class="hb-seg" style="width:5.5%;background:#fbbf24;" title="Proposal: 10h"></div>
+            <div class="hb-seg" style="width:27.8%;background:#34d399;" title="Build Checkpoints: 50h"></div>
+            <div class="hb-seg" style="width:27.8%;background:#10b981;" title="PauseGraph v1.0 Final Project: 50h"></div>
+          </div>
+          <div class="legend">
+            <span><i style="background:#38bdf8"></i>Brief 1 (30h)</span>
+            <span><i style="background:#818cf8"></i>Brief 2 (30h)</span>
+            <span><i style="background:#fbbf24"></i>Proposal (10h)</span>
+            <span><i style="background:#34d399"></i>Checkpoints (50h)</span>
+            <span><i style="background:#10b981"></i>Final Project (50h)</span>
+          </div>
+
+          <ul class="exp-list">
+            <li>Completed 3 faculty-stamped ML briefs: UCI Student Performance classifier (<strong>+22.3 pp</strong> accuracy vs majority baseline), error &amp; subgroup fairness audit, and a one-page model card.</li>
+            <li>Shipped <strong>PauseGraph v1.0</strong> capstone with <strong>17/17 pytest</strong> passing &amp; <strong>0.8647 Macro-F1</strong> on a 30-clip synthetic benchmark.</li>
+            <li>Earned 3 valid certificates: Foundation (36h), <strong>AI Skills (10/10, UNESCO-aligned)</strong>, and Practitioner (60h).</li>
           </ul>
-          <a href="https://ofed.app/u/smitkolapte761" target="_blank" rel="noopener">Verify Student Passport →</a>
+          <div class="cta-row" style="margin:0;">
+            <a class="btn" style="padding:7px 14px;font-size:0.82rem;" href="https://ofed.app/u/smitkolapte761" target="_blank" rel="noopener">Student Passport ↗</a>
+            <a class="btn" style="padding:7px 14px;font-size:0.82rem;" href="https://ofed.app/v/levDaZM-Knot" target="_blank" rel="noopener">170h Credit Statement ↗</a>
+          </div>
         </div>
-        <div class="card">
-          <h3>Thakur Shyamnarayan Engineering College (TSEC)</h3>
-          <div class="meta-amber">B.E. CSE (AI & ML) · University of Mumbai · 2024 – 2028 (Expected)</div>
-          <p><strong>CGPA:</strong> 7.32 / 10 (5th Semester Completed)</p>
-          <p><strong>Coursework:</strong> Statistical Machine Learning & Data Science, Data Structures & Algorithms, Deep Learning, DBMS, Operating Systems, Computer Networks, Agile & DevOps.</p>
-          <p style="font-size:0.84rem;">HSC (Class XII), Sathaye College — 2024 · SSC (Class X), Children's Academy (ICSE) — 2022 (81.50%)</p>
+
+        <div class="glass exp-card">
+          <div class="exp-head">
+            <div>
+              <div class="exp-title">Thakur Shyamnarayan Engineering College (TSEC)</div>
+              <div class="exp-org">University of Mumbai</div>
+            </div>
+            <span class="exp-date" style="color:var(--amber);background:rgba(251,191,36,0.12);border-color:rgba(251,191,36,0.28);">2024 – 2028</span>
+          </div>
+          <p style="font-weight:600;margin-bottom:6px;">B.E., Computer Science &amp; Engineering (AI &amp; ML)</p>
+          <p style="font-size:0.88rem;color:var(--muted);margin-bottom:14px;">CGPA: <strong style="color:var(--text);">7.32 / 10</strong> (5th Semester Completed)</p>
+          <p style="font-size:0.84rem;color:var(--muted);margin-bottom:16px;"><strong>Core Coursework:</strong> Statistical ML &amp; Data Science, Data Structures &amp; Algorithms, Deep Learning, DBMS, Operating Systems, Computer Networks, Agile &amp; DevOps.</p>
+          <div style="border-top:1px solid var(--border);padding-top:14px;font-size:0.83rem;color:var(--muted);line-height:1.8;">
+            <div><strong style="color:var(--text-soft);">HSC (Class XII)</strong> · Sathaye College · 2024</div>
+            <div><strong style="color:var(--text-soft);">SSC (Class X)</strong> · Children's Academy (ICSE) · 2022 · 81.50%</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="projects">
-      <h2>Featured Projects</h2>
-      <p class="section-lead">Verified public repositories on GitHub. All metrics reflect repository-documented experiments and saved model evaluations.</p>
-      <div class="grid">
-        <article class="card">
-          <h3>SwarmNet-Evo</h3>
-          <div class="meta">96.0% PDR vs 82.3% OLSR · 99.97% NSL-KDD LSTM · 48/48 Tests</div>
-          <p>Seven-layer SDN mesh framework integrating ACO/PSO/GA routing, Dueling + Double DQN (1,500 episodes), ensemble LSTM with MC-Dropout calibration (0.008 ECE), fuzzy logic fusion, Bayesian A/B testing, and Git-like protocol rollback.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">Deep RL</span><span class="tag">LSTM</span><span class="tag">Docker</span></div>
-          <a href="https://github.com/smitkolapte761-pixel/swarmnet-evo" target="_blank" rel="noopener">GitHub Repository →</a>
-        </article>
-
-        <article class="card">
-          <h3>Meta Agent System</h3>
-          <div class="meta">6 Subsystems · 17+ Agents · Gemini 2.5 Flash</div>
-          <p>Multi-agent AI framework featuring an orchestrator, priority task queue, shared memory, autonomous self-healing brain, PBKDF2 secrets vault, OWASP 20+ vulnerability scanner, CSP/HSTS hardening, CLI, Telegram bot, and web dashboard.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">Agentic AI</span><span class="tag">Gemini 2.5 Flash</span><span class="tag">OWASP</span><span class="tag">Telegram</span></div>
-          <a href="https://github.com/smitkolapte761-pixel/meta-agent" target="_blank" rel="noopener">GitHub Repository →</a>
-        </article>
-
-        <article class="card">
-          <h3>SentinelAI — Self-Healing AIOps</h3>
-          <div class="meta">PyTorch CNN-LSTM (99.90% synth test) · Z-Score · Remediation</div>
-          <p>AI-powered IT operations platform combining Z-score anomaly detection, a 68,645-param PyTorch CNN-LSTM failure predictor (vs 48.77% AdaBoost baseline on synthetic 5-class telemetry), automated remediation paths, dashboard, and tests.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">CNN-LSTM</span><span class="tag">AIOps</span><span class="tag">DevOps</span></div>
-          <a href="https://github.com/smitkolapte761-pixel/sentinel-ai" target="_blank" rel="noopener">GitHub Repository →</a>
-        </article>
-
-        <article class="card">
-          <h3>PauseGraph</h3>
-          <div class="meta">FastAPI · React/TS · faster-whisper · 17/17 Tests · 0.8647 Macro-F1</div>
-          <p>OfEd Capstone Final Project diagnosing spoken technical explanations: browser MediaRecorder, local <code>faster-whisper</code> timestamps, speaker-normalized DSP hesitation detection, interactive SVG Causal DAG, clickable 3.2s Voice Mirror replay, and A/B study runner (30-clip synthetic benchmark: 93.55% acc, +43.22 pp over keyword baseline).</p>
-          <div class="tags"><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">SQLite</span><span class="tag">Whisper</span></div>
-          <a href="https://github.com/smitkolapte761-pixel/pausegraph" target="_blank" rel="noopener">GitHub Repository →</a>
-        </article>
-
-        <article class="card">
-          <h3>Network Intrusion Detection (NIDS)</h3>
-          <div class="meta">97.55% Acc (LR) · 97.03% Cross-Dataset · p = 0.028</div>
-          <p>Classical ML intrusion detection adding 17 spectral, distributional, temporal, and autocorrelation features to NSL-KDD (50 total). Cross-evaluated on CICIDS2017-style data without retraining; validated via Kruskal-Wallis test.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">SciPy</span><span class="tag">Feature Eng</span><span class="tag">Streamlit</span></div>
-          <a href="https://github.com/smitkolapte761-pixel/paper1-nids-ml" target="_blank" rel="noopener">GitHub Repository →</a>
-        </article>
-
-        <article class="card">
-          <h3>Wireless Signal Modulation (AMC)</h3>
-          <div class="meta">11 Modulations · 86 IQ Features · 97.73% High SNR</div>
-          <p>Automatic modulation classification across 10 SNR levels (-20 dB to +16 dB) benchmarking five classical ML models and isolating the sharp transition zone between -4 dB and +4 dB with reproducible pipelines and Streamlit demo.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">Signal Processing</span><span class="tag">Extra Trees</span><span class="tag">Streamlit</span></div>
-          <a href="https://github.com/smitkolapte761-pixel/wireless-modulation-ml" target="_blank" rel="noopener">GitHub Repository →</a>
-        </article>
-
-        <article class="card">
-          <h3>Skin Cancer Detection (Demo)</h3>
-          <div class="meta">3,297 Dermoscopic Images · 75.76% Acc (SVM)</div>
-          <p>Image-classification Streamlit web app for Benign/Malignant lesion demos using OpenCV and SVM with transparent recall-limitation documentation (educational/research demo only, not medical diagnosis).</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">SVM</span><span class="tag">Streamlit</span></div>
-          <a href="https://github.com/smitkolapte761-pixel/Skin-cancer-benign-and-malignant-detection" target="_blank" rel="noopener">GitHub Repository →</a>
-        </article>
-
-        <article class="card">
-          <h3>NayePankh AI Volunteer Portal</h3>
-          <div class="meta">Flask · SQLite · Gemini AI Chatbot</div>
-          <p>AI-powered volunteer management web system built for student engagement and NGO operations with an integrated Gemini conversational assistant.</p>
-          <div class="tags"><span class="tag">Flask</span><span class="tag">SQLite</span><span class="tag">Gemini AI</span><span class="tag">HTML/CSS</span></div>
-          <a href="https://github.com/smitkolapte761-pixel/nayepankh-ai-volunteer-portal" target="_blank" rel="noopener">GitHub Repository →</a>
-        </article>
-      </div>
-    </section>
-
-    <section id="skills">
-      <h2>Technical Skills</h2>
+    <!-- SKILLS -->
+    <section id="skills" class="reveal">
+      <div class="sec-eyebrow">03 · Technical Arsenal</div>
+      <h2>Skills &amp; Stack</h2>
       <div class="skills-grid">
-        <div class="card"><h3>Languages & Data</h3><p>Python, SQL (Advanced), C++, C#, JavaScript, Pandas, NumPy, SciPy</p></div>
-        <div class="card"><h3>AI / ML & Agentic Systems</h3><p>PyTorch, scikit-learn, Deep RL (DQN), CNN-LSTM, MC-Dropout, OpenCV, AutoGen, CrewAI, n8n, Gemini 2.5 Flash</p></div>
-        <div class="card"><h3>Web, APIs & BI</h3><p>React (Certified), REST APIs (Certified), Flask, Streamlit, Power BI, Matplotlib, Seaborn</p></div>
-        <div class="card"><h3>DevOps & Security</h3><p>Git, GitHub Actions, Jenkins, Docker, Linux, Automated Testing, OWASP Basics, PBKDF2 Vaulting</p></div>
+        <div class="glass skill-card wide">
+          <div class="skill-icon">🧠</div>
+          <h3>AI, Machine Learning &amp; Agentic Systems</h3>
+          <div class="chip-wrap">
+            <span class="chip hi">PyTorch</span><span class="chip hi">scikit-learn</span><span class="chip hi">Deep RL (DQN)</span>
+            <span class="chip hi">CNN-LSTM</span><span class="chip hi">faster-whisper</span><span class="chip hi">Multi-Agent AI</span>
+            <span class="chip">Gemini 2.5 Flash</span><span class="chip">AutoGen</span><span class="chip">CrewAI</span>
+            <span class="chip">n8n</span><span class="chip">MC-Dropout</span><span class="chip">OpenCV</span>
+            <span class="chip">Acoustic DSP</span><span class="chip">Feature Engineering</span><span class="chip">Fairness Audits</span>
+          </div>
+        </div>
+        <div class="glass skill-card">
+          <div class="skill-icon">⌨️</div>
+          <h3>Languages &amp; Data</h3>
+          <div class="chip-wrap">
+            <span class="chip hi">Python</span><span class="chip hi">SQL (Advanced)</span><span class="chip">TypeScript</span>
+            <span class="chip">JavaScript</span><span class="chip">C++</span><span class="chip">C#</span>
+            <span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">SciPy</span>
+          </div>
+        </div>
+        <div class="glass skill-card">
+          <div class="skill-icon">🌐</div>
+          <h3>Web, APIs &amp; BI</h3>
+          <div class="chip-wrap">
+            <span class="chip hi">FastAPI</span><span class="chip hi">React (Certified)</span><span class="chip hi">REST APIs</span>
+            <span class="chip">Flask</span><span class="chip">SQLite</span><span class="chip">Streamlit</span>
+            <span class="chip">Power BI</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span>
+          </div>
+        </div>
+        <div class="glass skill-card wide">
+          <div class="skill-icon">🛡️</div>
+          <h3>DevOps, Testing &amp; Security</h3>
+          <div class="chip-wrap">
+            <span class="chip hi">Git &amp; GitHub</span><span class="chip hi">GitHub Actions</span><span class="chip hi">Docker</span>
+            <span class="chip hi">pytest</span><span class="chip">Jenkins</span><span class="chip">Linux</span>
+            <span class="chip">OWASP 20+ Checks</span><span class="chip">PBKDF2 Vaulting</span><span class="chip">CSP / HSTS</span>
+            <span class="chip">Statistical Validation (Kruskal-Wallis / Bayesian A/B)</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="certifications">
-      <h2>Verified Certifications & Internship Records</h2>
-      <p class="section-lead">All credentials carry verifiable IDs or URLs.</p>
-      <div style="overflow-x:auto;">
-        <table class="cert-table">
-          <thead><tr><th>Credential</th><th>Issuer</th><th>Date</th><th>Verification / ID</th></tr></thead>
-          <tbody>
-            <tr><td>OfEd Credit Statement — <strong>170 Verified Hours</strong> (4 Credits / 20 AICTE pts)</td><td>OfEd (GiglyAI)</td><td>19 Dec 2026</td><td class="cert-id"><a href="https://ofed.app/v/levDaZM-Knot" target="_blank" rel="noopener">levDaZM-Knot</a></td></tr>
-            <tr><td>OfEd Practitioner Certificate (60 verified hrs)</td><td>OfEd (GiglyAI)</td><td>15 Dec 2026</td><td class="cert-id"><a href="https://ofed.app/v/XjUvvWPLIMaB" target="_blank" rel="noopener">XjUvvWPLIMaB</a></td></tr>
-            <tr><td>OfEd AI Skills — Using AI Tools at Work (10/10, UNESCO-aligned)</td><td>OfEd (GiglyAI)</td><td>13 Dec 2026</td><td class="cert-id"><a href="https://ofed.app/v/-A5IwZFuEd80" target="_blank" rel="noopener">-A5IwZFuEd80</a></td></tr>
-            <tr><td>OfEd Foundation Certificate (36 verified hrs)</td><td>OfEd (GiglyAI)</td><td>8 Dec 2026</td><td class="cert-id"><a href="https://ofed.app/v/Q32Scr1p_KZu" target="_blank" rel="noopener">Q32Scr1p_KZu</a></td></tr>
-            <tr><td>OfEd Internship Confirmation Letter</td><td>OfEd (GiglyAI)</td><td>1 Dec 2026</td><td class="cert-id"><a href="https://ofed.app/v/TNcHnwyJ9HMv" target="_blank" rel="noopener">TNcHnwyJ9HMv</a></td></tr>
-            <tr><td>Software Engineer (Role Certification)</td><td>HackerRank</td><td>22 Jul 2026</td><td class="cert-id">8ED2FDF1CE9D</td></tr>
-            <tr><td>Software Engineer Intern (Role Certification)</td><td>HackerRank</td><td>22 Jul 2026</td><td class="cert-id">82FE32753B96</td></tr>
-            <tr><td>Frontend Developer (React)</td><td>HackerRank</td><td>22 Jul 2026</td><td class="cert-id">87BBAA25B09D</td></tr>
-            <tr><td>Rest API (Intermediate)</td><td>HackerRank</td><td>22 Jul 2026</td><td class="cert-id">145786DFC5C4</td></tr>
-            <tr><td>SQL (Advanced)</td><td>HackerRank</td><td>22 Jul 2026</td><td class="cert-id">B678D3AB5C3E</td></tr>
-            <tr><td>Building Agent using AutoGen</td><td>Analytics Vidhya</td><td>27 Jul 2026</td><td class="cert-id">ki00xuxxx1</td></tr>
-            <tr><td>Introduction to CrewAI: Researcher Assistant Agent</td><td>Analytics Vidhya</td><td>27 Jul 2026</td><td class="cert-id">kgddspz0pk</td></tr>
-            <tr><td>Building a Customized Newsletter AI Agent</td><td>Analytics Vidhya</td><td>27 Jul 2026</td><td class="cert-id">frgv7eacu1</td></tr>
-            <tr><td>n8n: A Complete Guide to the Automation Tool</td><td>Analytics Vidhya</td><td>27 Jul 2026</td><td class="cert-id">i6s9ltgqvi</td></tr>
-            <tr><td>Exploratory Data Analysis with Python & GenAI</td><td>Analytics Vidhya</td><td>27 Jul 2026</td><td class="cert-id">gjwo8tu9ux</td></tr>
-            <tr><td>Pandas for Data Analysis in Python</td><td>Analytics Vidhya</td><td>27 Jul 2026</td><td class="cert-id">uiz3gv8tke</td></tr>
-            <tr><td>Analyzing Data with Power BI</td><td>Analytics Vidhya</td><td>27 Jul 2026</td><td class="cert-id">hcidwbyywr</td></tr>
-            <tr><td>Vibe Coding with Replit</td><td>Analytics Vidhya</td><td>27 Jul 2026</td><td class="cert-id">mr9myx4ysy</td></tr>
-          </tbody>
-        </table>
+    <!-- VERIFIED CREDENTIALS -->
+    <section id="credentials" class="reveal">
+      <div class="sec-eyebrow">04 · Verified Proof</div>
+      <h2>Credentials &amp; Certifications Vault</h2>
+      <p class="sec-lead">Click any credential ID to copy it, or open the official verification page directly.</p>
+
+      <div class="cred-controls">
+        <div class="filter-bar" id="credFilters" style="margin:0;">
+          <button class="pill-btn active" data-issuer="all">All (17)</button>
+          <button class="pill-btn" data-issuer="OfEd">OfEd (4)</button>
+          <button class="pill-btn" data-issuer="HackerRank">HackerRank (5)</button>
+          <button class="pill-btn" data-issuer="Analytics Vidhya">Analytics Vidhya (8)</button>
+        </div>
+        <input class="search-box" id="credSearch" type="search" placeholder="Search SQL, React, AutoGen, ID..." />
+      </div>
+
+      <div class="cred-grid" id="credGrid"></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal">
+      <div class="glass contact-bento">
+        <div class="sec-eyebrow">05 · Let's Build Together</div>
+        <h2>Ready to ship on day one.</h2>
+        <p>Actively looking for AI/ML, GenAI, Data Science, or Full-Stack Software Engineering internships (Remote / WFH / Mumbai Hybrid or On-site).</p>
+        <div class="contact-btns">
+          <button class="btn btn-primary" onclick="copyText('smitkolapte761@gmail.com', 'Email copied: smitkolapte761@gmail.com')">📧 smitkolapte761@gmail.com</button>
+          <button class="btn" onclick="copyText('+91-9022814945', 'Phone number copied!')">📱 +91-9022814945</button>
+          <a class="btn" href="https://www.linkedin.com/in/smit-kolapte/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/smitkolapte761-pixel" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn" href="https://ofed.app/u/smitkolapte761" target="_blank" rel="noopener">OfEd Passport ↗</a>
+        </div>
       </div>
     </section>
 
-    <section id="contact">
-      <h2>Get in Touch</h2>
-      <div class="note">
-        <strong>Location:</strong> Mumbai, India (Open to Remote / WFH / Hybrid / On-site)<br/>
-        <strong>Email:</strong> <a href="mailto:smitkolapte761@gmail.com">smitkolapte761@gmail.com</a><br/>
-        <strong>Phone:</strong> +91-9022814945<br/>
-        <strong>GitHub:</strong> <a href="https://github.com/smitkolapte761-pixel" target="_blank" rel="noopener">github.com/smitkolapte761-pixel</a><br/>
-        <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/smit-kolapte/" target="_blank" rel="noopener">linkedin.com/in/smit-kolapte</a><br/>
-        <strong>OfEd Student Passport:</strong> <a href="https://ofed.app/u/smitkolapte761" target="_blank" rel="noopener">ofed.app/u/smitkolapte761</a>
-      </div>
-    </section>
+    <footer>
+      <span>© 2026 Smit Ravi Kolapte · Crafted in Mumbai, India</span>
+      <span>Hosted on GitHub Pages · <a href="https://github.com/smitkolapte761-pixel/smitkolapte761-pixel.github.io" target="_blank" rel="noopener">View Source ↗</a></span>
+    </footer>
   </main>
 
-  <footer>
-    <div class="container">© 2026 Smit Ravi Kolapte · Deployed via GitHub Pages.</div>
-  </footer>
+  <!-- CASE STUDY MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <img class="modal-img" id="mImg" alt="" />
+      <div class="modal-body">
+        <div class="modal-top">
+          <div>
+            <div class="proj-metric" id="mMetric"></div>
+            <h3 id="mTitle"></h3>
+          </div>
+          <button class="modal-close" id="mClose" aria-label="Close">×</button>
+        </div>
+        <p id="mDesc" style="color:var(--text-soft);font-size:0.94rem;"></p>
+        <div class="modal-metrics" id="mMetrics"></div>
+        <div class="tags" id="mTags" style="margin-top:12px;"></div>
+        <div class="modal-note" id="mNote"></div>
+        <div class="cta-row" style="margin-top:20px;margin-bottom:0;">
+          <a class="btn btn-primary" id="mLink" href="#" target="_blank" rel="noopener">Open GitHub Repository ↗</a>
+          <button class="btn" onclick="closeModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    // === DATA ===
+    const PROJECT_DETAILS = {
+      pausegraph: {
+        title: "PauseGraph v1.0 — Vocal-Hesitation & Causal-Skip X-Ray",
+        metric: "OfEd Campus Program Final Project · Zero Paid APIs",
+        img: "assets/pausegraph_xray.png",
+        desc: "A single-origin local diagnostic web app (FastAPI + SQLite + React 18 / TypeScript) that aligns millisecond vocal-hesitation physics onto a causal concept dependency DAG. Distinguishes acoustic stumbles (Red: mid-clause pause spikes >=1.85x baseline or rolling WPM drop) from fluent causal skips (Amber: omitted bridging mechanisms), with clickable ~3.2s Voice Mirror audio replay and Attempt 1 vs. Attempt 2 readiness diff.",
+        stats: [
+          ["17 / 17", "pytest Tests Passing"],
+          ["0.8647", "Macro-F1 (30-clip bench)"],
+          ["+43.22 pp", "vs Keyword Baseline"],
+          ["93.55%", "Synthetic Bench Acc"]
+        ],
+        tags: ["Python 3.11", "FastAPI", "React 18", "TypeScript", "SQLite", "faster-whisper", "NumPy/SciPy DSP", "SVG DAG", "pytest"],
+        note: "Evaluation Note: Benchmark clips (30) and crossover runs (P01–P05) are controlled synthetic audio fixtures processed end-to-end through the real Whisper + DSP + DAG pipeline.",
+        url: "https://github.com/smitkolapte761-pixel/pausegraph"
+      },
+      meta_agent: {
+        title: "Meta Agent System — Six-System Multi-Agent Framework",
+        metric: "6 Subsystems · 17+ Documented Agents · Security-Hardened",
+        img: "assets/meta_agent_arch.png",
+        desc: "Multi-agent AI platform built in Python using Gemini 2.5 Flash. Combines a Meta Agent orchestrator (priority task queue, shared memory, agent runner), Autonomous Brain (goal planning & self-healing), Security Layer (Command Guard, PBKDF2-encrypted Secrets Vault, Input Sanitizer, Network Monitor, OWASP 20+ vuln Code Scanner), Freelance Boss agent team (Boss/PM/Dev/Designer/QA/DevOps), Secure Code Agent (CSP/HSTS hardening), and CLI/Telegram/web interfaces.",
+        stats: [
+          ["6", "Major Subsystems"],
+          ["17+", "Documented Agents"],
+          ["20+", "OWASP Scanner Checks"],
+          ["PBKDF2", "Encrypted Secrets Vault"]
+        ],
+        tags: ["Python", "Gemini 2.5 Flash", "Agentic AI", "Task Queue", "Shared Memory", "OWASP", "Telegram Bot", "CLI"],
+        note: "Documentation Note: Describes the repository's documented architecture and example workflows in COMPLETE_GUIDE.md rather than independently verified production deployments.",
+        url: "https://github.com/smitkolapte761-pixel/meta-agent"
+      },
+      swarmnet: {
+        title: "SwarmNet-Evo — Self-Evolving Wireless Mesh Framework",
+        metric: "7 Integrated Layers · 48/48 Tests Passing",
+        img: "assets/swarmnet_comp.png",
+        desc: "Seven-layer framework uniting SDN 20-node mesh routing, Swarm Intelligence (ACO, PSO, GA), Deep Reinforcement Learning (Dueling + Double DQN with PER & NoisyNet trained 1,500 episodes), Ensemble LSTM with MC-Dropout uncertainty estimation, fuzzy logic fusion, Bayesian/A-B statistical gatekeeper, and Git-like protocol evolution with automatic rollback.",
+        stats: [
+          ["96.0%", "PDR (vs 82.3% OLSR)"],
+          ["99.97%", "NSL-KDD LSTM Acc"],
+          ["0.008", "Calibration ECE"],
+          ["48 / 48", "Automated Tests"]
+        ],
+        tags: ["Python", "PyTorch", "Deep RL (DQN)", "Ensemble LSTM", "MC-Dropout", "Swarm (ACO/PSO/GA)", "Fuzzy Logic", "Docker"],
+        note: "Research Note: All metrics reflect repository-documented experiments on NSL-KDD, CICIDS2017, and simulated 20-node wireless mesh topologies.",
+        url: "https://github.com/smitkolapte761-pixel/swarmnet-evo"
+      },
+      sentinel_ai: {
+        title: "SentinelAI — Self-Healing AIOps Platform",
+        metric: "PyTorch CNN-LSTM · Z-Score Anomaly Detection · Automated Healing",
+        img: "assets/sentinel_perf.png",
+        desc: "AI-powered IT operations and predictive infrastructure platform combining Z-score anomaly detection, a 68,645-parameter PyTorch CNN-LSTM failure predictor (6 metrics × 60 timesteps across 5 classes: normal, cpu_spike, memory_leak, disk_fill, network_surge), primary/fallback automated remediation, interactive scenarios, live dashboard, and unit/integration tests.",
+        stats: [
+          ["99.90%", "CNN-LSTM Test Acc"],
+          ["48.77%", "AdaBoost Baseline"],
+          ["68,645", "Model Parameters"],
+          ["13,000", "Telemetry Samples"]
+        ],
+        tags: ["Python", "PyTorch", "CNN-LSTM", "Z-Score", "AIOps", "Docker", "GitHub Actions", "Jenkins"],
+        note: "Evaluation Note: Saved checkpoint metrics in ml_models/saved_model/metadata.json (2026-09-01) reflect evaluation on synthetically generated telemetry failure-signature sequences.",
+        url: "https://github.com/smitkolapte761-pixel/sentinel-ai"
+      },
+      nids: {
+        title: "Network Intrusion Detection System (NIDS)",
+        metric: "Feature Engineering · Cross-Dataset Generalization",
+        img: "assets/nids_cross.png",
+        desc: "Interpretable classical ML research project adding 17 statistical, spectral (FFT), distributional, temporal, and lag-autocorrelation features to NSL-KDD (50 total features). Cross-evaluated on CICIDS2017-style data without retraining and validated statistically with the Kruskal-Wallis test; includes interactive Streamlit app, Colab notebook, and 18 figures.",
+        stats: [
+          ["97.55%", "Logistic Reg Acc"],
+          ["97.03%", "Cross-Dataset Acc"],
+          ["H = 10.90", "Kruskal-Wallis (p=.028)"],
+          ["50", "Total Features"]
+        ],
+        tags: ["Python", "scikit-learn", "NumPy", "Pandas", "SciPy", "FFT Features", "NSL-KDD", "Streamlit"],
+        note: "Research Context: Manuscript targets Computers & Security (Elsevier) — not claimed as published.",
+        url: "https://github.com/smitkolapte761-pixel/paper1-nids-ml"
+      },
+      wireless: {
+        title: "Wireless Signal Modulation Detection (AMC)",
+        metric: "11 Modulation Schemes × 10 SNR Levels (-20 to +16 dB)",
+        img: "assets/wireless_snr.png",
+        desc: "Automatic modulation classification extracting 86 hand-crafted statistical features from raw IQ samples (BPSK, QPSK, 8PSK, 16QAM, 64QAM, GFSK, AM-SSB, AM-DSB, WBFM, CPFSK, OOK). Evaluates five classical ML models across the entire SNR curve instead of a single number, pinpointing the sharp -4 dB to +4 dB transition zone.",
+        stats: [
+          ["97.73%", "High SNR (+8/+12/+16 dB)"],
+          ["49.77%", "Overall Extra Trees"],
+          ["86", "Raw IQ Features"],
+          ["11 × 10", "Mods × SNR Grid"]
+        ],
+        tags: ["Python", "scikit-learn", "SciPy", "Signal Processing", "Extra Trees", "Colab", "Streamlit"],
+        note: "Research Context: Manuscript targets EURASIP Journal on Wireless Communications and Networking — not claimed as published.",
+        url: "https://github.com/smitkolapte761-pixel/wireless-modulation-ml"
+      },
+      skin_cancer: {
+        title: "Skin Cancer Detection: Benign vs. Malignant (Demo)",
+        metric: "3,297 Dermoscopic Images · Classical ML Web App",
+        img: "",
+        desc: "Classical ML image-classification demo built on 3,297 Kaggle dermoscopic images (2,637 train / 660 test). Resizes to 100×100 normalized grayscale vectors (10,000 features), compares SVM (75.76% deployed), Random Forest (75.61%), and KNN (67.12%), and transparently documents recall limitations (0.84 benign vs 0.65 malignant).",
+        stats: [
+          ["75.76%", "SVM Accuracy"],
+          ["3,297", "Kaggle Images"],
+          ["0.79 / 0.71", "Benign / Malig. F1"]
+        ],
+        tags: ["Python", "OpenCV", "scikit-learn", "SVM", "Joblib", "Streamlit"],
+        note: "Safety Notice: Strictly educational/research demonstration software — NOT a substitute for professional medical diagnosis.",
+        url: "https://github.com/smitkolapte761-pixel/Skin-cancer-benign-and-malignant-detection"
+      },
+      nayepankh: {
+        title: "NayePankh AI Volunteer Portal",
+        metric: "Flask · SQLite · Gemini AI Chatbot",
+        img: "",
+        desc: "AI-powered volunteer management web application designed for student engagement and NGO operations, pairing a clean Flask + SQLite backend with an integrated Gemini conversational assistant.",
+        stats: [
+          ["Flask", "Backend Framework"],
+          ["SQLite", "Persistent Storage"],
+          ["Gemini AI", "Integrated Chatbot"]
+        ],
+        tags: ["Python", "Flask", "SQLite", "Gemini AI", "HTML/CSS"],
+        note: "Public repository showcasing end-to-end CRUD workflows + AI chatbot integration.",
+        url: "https://github.com/smitkolapte761-pixel/nayepankh-ai-volunteer-portal"
+      }
+    };
+
+    const CREDS = [
+      { title: "Credit Statement — 170 Verified Hours (4 Credits / 20 AICTE pts)", issuer: "OfEd", cls: "ofed", date: "19 Dec 2026", id: "levDaZM-Knot", url: "https://ofed.app/v/levDaZM-Knot" },
+      { title: "AI Skills: Using AI Tools at Work (10/10, UNESCO-aligned)", issuer: "OfEd", cls: "ofed", date: "13 Dec 2026", id: "-A5IwZFuEd80", url: "https://ofed.app/v/-A5IwZFuEd80" },
+      { title: "Practitioner Level — 60 Verified Hours", issuer: "OfEd", cls: "ofed", date: "15 Dec 2026", id: "XjUvvWPLIMaB", url: "https://ofed.app/v/XjUvvWPLIMaB" },
+      { title: "Foundation Level — 36 Verified Hours", issuer: "OfEd", cls: "ofed", date: "8 Dec 2026", id: "Q32Scr1p_KZu", url: "https://ofed.app/v/Q32Scr1p_KZu" },
+      { title: "Software Engineer (Role Certification)", issuer: "HackerRank", cls: "hr", date: "22 Jul 2026", id: "8ED2FDF1CE9D", url: "https://www.hackerrank.com/certificates/8ed2fdf1ce9d" },
+      { title: "Software Engineer Intern (Role Certification)", issuer: "HackerRank", cls: "hr", date: "22 Jul 2026", id: "82FE32753B96", url: "https://www.hackerrank.com/certificates/82fe32753b96" },
+      { title: "Frontend Developer (React)", issuer: "HackerRank", cls: "hr", date: "22 Jul 2026", id: "87BBAA25B09D", url: "https://www.hackerrank.com/certificates/87bbaa25b09d" },
+      { title: "Rest API (Intermediate)", issuer: "HackerRank", cls: "hr", date: "22 Jul 2026", id: "145786DFC5C4", url: "https://www.hackerrank.com/certificates/145786dfc5c4" },
+      { title: "SQL (Advanced)", issuer: "HackerRank", cls: "hr", date: "22 Jul 2026", id: "B678D3AB5C3E", url: "https://www.hackerrank.com/certificates/b678d3ab5c3e" },
+      { title: "Building Agent using AutoGen", issuer: "Analytics Vidhya", cls: "av", date: "27 Jul 2026", id: "ki00xuxxx1", url: "" },
+      { title: "Introduction to CrewAI: Researcher Assistant Agent", issuer: "Analytics Vidhya", cls: "av", date: "27 Jul 2026", id: "kgddspz0pk", url: "" },
+      { title: "Building a Customized Newsletter AI Agent", issuer: "Analytics Vidhya", cls: "av", date: "27 Jul 2026", id: "frgv7eacu1", url: "" },
+      { title: "n8n: A Complete Guide to the Automation Tool", issuer: "Analytics Vidhya", cls: "av", date: "27 Jul 2026", id: "i6s9ltgqvi", url: "" },
+      { title: "Exploratory Data Analysis with Python & GenAI", issuer: "Analytics Vidhya", cls: "av", date: "27 Jul 2026", id: "gjwo8tu9ux", url: "" },
+      { title: "Pandas for Data Analysis in Python", issuer: "Analytics Vidhya", cls: "av", date: "27 Jul 2026", id: "uiz3gv8tke", url: "" },
+      { title: "Analyzing Data with Power BI", issuer: "Analytics Vidhya", cls: "av", date: "27 Jul 2026", id: "hcidwbyywr", url: "" },
+      { title: "Vibe Coding with Replit", issuer: "Analytics Vidhya", cls: "av", date: "27 Jul 2026", id: "mr9myx4ysy", url: "" },
+    ];
+
+    // === TYPEWRITER ===
+    const roles = [
+      "Multi-Agent AI & GenAI Builder",
+      "Full-Stack AI Engineer (FastAPI + React)",
+      "Deep RL & ML Systems Researcher",
+      "AIOps & Self-Healing Systems Developer"
+    ];
+    let ri = 0, ci = 0, del = false;
+    const tw = document.getElementById("typewriter");
+    function typeLoop() {
+      const word = roles[ri];
+      tw.textContent = word.slice(0, ci);
+      if (!del && ci < word.length) { ci++; setTimeout(typeLoop, 52); }
+      else if (!del && ci === word.length) { del = true; setTimeout(typeLoop, 1800); }
+      else if (del && ci > 0) { ci--; setTimeout(typeLoop, 28); }
+      else { del = false; ri = (ri + 1) % roles.length; setTimeout(typeLoop, 300); }
+    }
+    typeLoop();
+
+    // === THEME TOGGLE ===
+    const themeBtn = document.getElementById("themeBtn");
+    const savedTheme = localStorage.getItem("sk-theme");
+    if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+    function syncThemeIcon() {
+      themeBtn.textContent = document.documentElement.getAttribute("data-theme") === "light" ? "🌙" : "☀️";
+    }
+    syncThemeIcon();
+    themeBtn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("sk-theme", next);
+      syncThemeIcon();
+    });
+
+    // === MOBILE MENU ===
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
+
+    // === SCROLL PROGRESS & ACTIVE NAV ===
+    const scrollBar = document.getElementById("scrollBar");
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      scrollBar.style.width = ((h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100) + "%";
+    }, { passive: true });
+
+    // === SPOTLIGHT EFFECT ===
+    document.querySelectorAll(".proj-card").forEach(card => {
+      card.addEventListener("mousemove", e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      });
+      card.addEventListener("click", () => openModal(card.dataset.id));
+    });
+
+    // === PROJECT FILTERS ===
+    document.querySelectorAll("#projFilters .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#projFilters .pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const f = btn.dataset.filter;
+        document.querySelectorAll("#projectsGrid .proj-card").forEach(card => {
+          const cats = card.dataset.cat.split(" ");
+          card.classList.toggle("hidden", f !== "all" && !cats.includes(f));
+        });
+        document.querySelectorAll(".secondary-grid .mini-proj").forEach(card => {
+          const cats = card.dataset.cat.split(" ");
+          card.style.display = (f === "all" || cats.includes(f)) ? "flex" : "none";
+        });
+      });
+    });
+
+    // === CREDENTIALS RENDER & FILTER ===
+    let activeIssuer = "all";
+    const credGrid = document.getElementById("credGrid");
+    const credSearch = document.getElementById("credSearch");
+    function renderCreds() {
+      const q = credSearch.value.trim().toLowerCase();
+      const filtered = CREDS.filter(c =>
+        (activeIssuer === "all" || c.issuer === activeIssuer) &&
+        (!q || (c.title + " " + c.issuer + " " + c.id).toLowerCase().includes(q))
+      );
+      credGrid.innerHTML = filtered.map(c => `
+        <div class="cred-card">
+          <div>
+            <div class="cred-meta ${c.cls}">${c.issuer}</div>
+            <div class="cred-title">${c.title}</div>
+            <div class="cred-date">${c.date}</div>
+          </div>
+          <div class="cred-actions">
+            <button class="id-chip" onclick="copyText('${c.id}', 'Copied ID: ${c.id}')" title="Click to copy ID">${c.id}</button>
+            ${c.url ? `<a class="verify-link" href="${c.url}" target="_blank" rel="noopener">Verify ↗</a>` : ""}
+          </div>
+        </div>
+      `).join("") || `<p style="color:var(--muted);">No credentials match "${q}".</p>`;
+    }
+    renderCreds();
+    document.querySelectorAll("#credFilters .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#credFilters .pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeIssuer = btn.dataset.issuer;
+        renderCreds();
+      });
+    });
+    credSearch.addEventListener("input", renderCreds);
+
+    // === MODAL ===
+    const backdrop = document.getElementById("modalBackdrop");
+    function openModal(id) {
+      const p = PROJECT_DETAILS[id];
+      if (!p) return;
+      const mImg = document.getElementById("mImg");
+      if (p.img) { mImg.src = p.img; mImg.alt = p.title; mImg.style.display = "block"; }
+      else { mImg.style.display = "none"; }
+      document.getElementById("mMetric").textContent = p.metric;
+      document.getElementById("mTitle").textContent = p.title;
+      document.getElementById("mDesc").textContent = p.desc;
+      document.getElementById("mMetrics").innerHTML = p.stats.map(([v, l]) => `<div class="mm-box"><strong>${v}</strong><span>${l}</span></div>`).join("");
+      document.getElementById("mTags").innerHTML = p.tags.map(t => `<span class="tag">${t}</span>`).join("");
+      document.getElementById("mNote").textContent = p.note;
+      document.getElementById("mLink").href = p.url;
+      backdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeModal() {
+      backdrop.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    document.getElementById("mClose").addEventListener("click", closeModal);
+    backdrop.addEventListener("click", e => { if (e.target === backdrop) closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+    // === TOAST / COPY ===
+    let toastTimer;
+    function copyText(val, msg) {
+      navigator.clipboard?.writeText(val).catch(() => {});
+      const t = document.getElementById("toast");
+      t.textContent = msg || "Copied!";
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    // === REVEAL & COUNTERS ===
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add("in");
+          en.target.querySelectorAll(".counter").forEach(el => {
+            if (el.dataset.done) return;
+            el.dataset.done = "1";
+            const target = +el.dataset.target;
+            let cur = 0; const step = Math.max(1, Math.ceil(target / 34));
+            const tick = () => {
+              cur = Math.min(target, cur + step);
+              el.textContent = cur;
+              if (cur < target) requestAnimationFrame(tick);
+            };
+            tick();
+          });
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+    // Animate OfEd bar on load
+    requestAnimationFrame(() => setTimeout(() => {
+      document.getElementById("ofedBar").style.width = "94.4%";
+    }, 250));
+  </script>
 </body>
 </html>
